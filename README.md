@@ -1,1 +1,0 @@
-# Desarrollo-Adaptativo-de-Software---TM
