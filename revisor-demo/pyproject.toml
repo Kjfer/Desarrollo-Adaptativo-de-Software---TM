@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "revisor-codigo-ia"
+version = "0.1.0"
+description = "Prototipo académico: malas prácticas e indicio de IA en archivos y carpetas Python"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "ruff>=0.5",
+    "pylint>=3.0",
+    "radon>=6.0",
+    "bandit>=1.7",
+    "vulture>=2.10",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.scripts]
+revisor = "revisor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["revisor*"]
+
+[tool.setuptools.package-data]
+revisor = ["ruff_reglas.toml"]

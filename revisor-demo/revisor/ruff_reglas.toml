@@ -1,0 +1,26 @@
+# Reglas de Ruff que usa el módulo B del revisor.
+# La seguridad la cubre Bandit, por eso no se activan las reglas "S" de Ruff.
+line-length = 100
+target-version = "py310"
+
+[lint]
+select = [
+    "E711", "E712", "E722",          # comparaciones con None/True, except vacío
+    "BLE001",                        # except Exception genérico
+    "B006",                          # argumento por defecto mutable
+    "C901",                          # complejidad ciclomática
+    "PLR0912", "PLR0913", "PLR0915", # ramas, argumentos, sentencias
+    "PLR2004",                       # números mágicos
+    "PLW0603",                       # global modificado
+    "F401", "F841", "F821",          # import sin uso, variable sin uso, nombre no definido
+    "ERA001",                        # código comentado
+    "N802", "N803", "N806",          # nombres fuera de PEP 8
+]
+
+[lint.mccabe]
+max-complexity = 10
+
+[lint.pylint]
+max-args = 5
+max-branches = 12
+max-statements = 50
